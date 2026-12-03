@@ -1,0 +1,48 @@
+
+1. Project overview
+
+Project name: jenkins-multibranch-practice
+
+We'll simulate a software delivery pipeline with five branches:
+
+Branch          : Environment : Purpose
+--------------------------------------------------
+development     : DEV         : Development testing
+qa              : QA          : Quality assurance
+integration     : INT         : Integration testing
+staging         : STAGE       : Pre-production validation
+main            : PROD        : Production release simulation
+
+Project Details:
+- 5 branches
+- Declarative Pipeline
+- Intermediate level
+
+Important:
+These are Git branches, not five Jenkins jobs.
+Jenkins Multibranch Pipeline will automatically discover
+the branches and create individual branch jobs.
+
+jenkins-multibranch-practice/
+│
+├── Jenkinsfile
+│
+├── README.md
+│
+├── config/
+│   ├── dev.properties
+│   ├── qa.properties
+│   ├── integration.properties
+│   ├── staging.properties
+│   └── prod.properties
+│
+├── scripts/
+│   ├── build.sh
+│   ├── test.sh
+│   ├── deploy.sh
+│   └── validate.sh
+│
+├── src/
+│   └── application.txt
+│
+└── .gitignore
