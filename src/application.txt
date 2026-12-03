@@ -1,0 +1,22 @@
+
+Application Name: Multibranch Demo Application
+
+Description:
+This application is created for learning
+Jenkins Multibranch Pipeline.
+
+Features:
+- Branch-based environment identification
+- Environment-specific configuration
+- Automated build simulation
+- Automated test validation
+- Deployment simulation
+- Post-build status reporting
+
+Supported Environments:
+DEV
+QA
+INT
+STAGE
+PROD
+
