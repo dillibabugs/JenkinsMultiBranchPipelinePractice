@@ -1,0 +1,4926 @@
+
+# PHASE 1 - GITHUB REPOSITORY AND BRANCH SETUP
+
+## 1. Objective
+
+Prepare a GitHub repository for Jenkins Multibranch Pipeline practice.
+
+Repository:
+https://github.com/dillibabugs/jenkins-multibranch-practice
+
+We will use one GitHub repository with five branches.
+
+## 2. Create GitHub Repository
+
+1. Login to https://github.com
+2. Navigate to https://github.com/new
+3. Enter repository name:
+
+   jenkins-multibranch-practice
+
+4. Description:
+
+   Jenkins Multibranch Pipeline Practice Project
+
+5. Select Public for initial learning.
+6. Click Create Repository.
+
+## 3. Clone Repository
+
+Open your terminal:
+
+git clone https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Navigate into the repository:
+
+cd jenkins-multibranch-practice
+
+## 4. Create Project Folder Structure
+
+jenkins-multibranch-practice/
+|
++-- Jenkinsfile
+|
++-- README.md
+|
++-- config/
+|   +-- dev.properties
+|   +-- qa.properties
+|   +-- integration.properties
+|   +-- staging.properties
+|   +-- prod.properties
+|
++-- scripts/
+|   +-- build.sh
+|   +-- test.sh
+|   +-- deploy.sh
+|   +-- validate.sh
+|
++-- src/
+|   +-- application.txt
+|
++-- .gitignore
+
+NOTE:
+
+All five branches will initially contain the same
+Jenkinsfile and reusable shell scripts.
+
+The five properties files will contain different
+environment-specific configurations.
+
+## 5. Create Five Git Branches
+
+Required branches:
+
+1. development
+2. qa
+3. integration
+4. staging
+5. main
+
+First, configure Git identity:
+
+git config user.name "Your Name"
+
+git config user.email "your-email@example.com"
+
+Initialize Git if necessary:
+
+git init -b main
+
+Add and commit project files:
+
+git add .
+
+git commit -m "Initial Jenkins multibranch project"
+
+Connect GitHub:
+
+git remote add origin https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Push main:
+
+git push -u origin main
+
+Create development:
+
+git switch -c development
+
+git push -u origin development
+
+Create QA:
+
+git switch main
+
+git switch -c qa
+
+git push -u origin qa
+
+Create integration:
+
+git switch main
+
+git switch -c integration
+
+git push -u origin integration
+
+Create staging:
+
+git switch main
+
+git switch -c staging
+
+git push -u origin staging
+
+## 6. Verify Branches
+
+Run:
+
+git branch
+
+Expected local branches:
+
+development
+qa
+integration
+staging
+main
+
+Run:
+
+git branch -r
+
+Expected remote branches:
+
+origin/development
+origin/qa
+origin/integration
+origin/staging
+origin/main
+
+Open GitHub and verify all five branches.
+
+## 7. Important Understanding
+
+One GitHub repository:
+jenkins-multibranch-practice
+
+Five Git branches:
+development, qa, integration, staging, main
+
+One common Jenkinsfile:
+Jenkinsfile
+
+Five environment configuration files:
+dev.properties
+qa.properties
+integration.properties
+staging.properties
+prod.properties
+
+IMPORTANT:
+
+Initially, all five branches should contain
+the complete project structure.
+
+Jenkins will independently discover each branch
+and execute its Jenkinsfile.
+
+## 8. Phase 1 Verification Checklist
+
+[ ] GitHub repository created.
+[ ] Repository cloned locally.
+[ ] Project folder structure created.
+[ ] Jenkinsfile added.
+[ ] Five properties files added.
+[ ] Shell scripts added.
+[ ] Git initialized.
+[ ] Main branch pushed.
+[ ] Development branch pushed.
+[ ] QA branch pushed.
+[ ] Integration branch pushed.
+[ ] Staging branch pushed.
+[ ] All five branches visible in GitHub.
+
+
+# PHASE 2 - JENKINS PREREQUISITES AND PLUGIN INSTALLATION
+
+## 1. Objective
+
+Prepare Jenkins to support Multibranch Pipeline integration
+with our GitHub repository.
+
+GitHub Repository:
+https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Before creating the Multibranch Pipeline project,
+we need to verify Jenkins and install the required plugins.
+
+--------------------------------------------------
+2. OPEN JENKINS DASHBOARD
+--------------------------------------------------
+
+Open your browser.
+
+For a local Jenkins installation:
+
+http://localhost:8080
+
+For a remote installation:
+
+http://YOUR_JENKINS_SERVER:8080
+
+Login using your Jenkins username and password.
+
+Expected:
+
+Jenkins Dashboard should be displayed.
+
+--------------------------------------------------
+3. VERIFY JENKINS VERSION
+--------------------------------------------------
+
+Navigate to:
+
+Manage Jenkins
+    |
+    +-- About Jenkins
+
+Check:
+
+- Jenkins version
+- Jenkins installation details
+
+Make sure Jenkins is running properly.
+
+--------------------------------------------------
+4. VERIFY JENKINS AGENT
+--------------------------------------------------
+
+Navigate to:
+
+Manage Jenkins
+    |
+    +-- Nodes
+
+Check the available nodes.
+
+For a basic practice setup, you can use the built-in node.
+
+Verify:
+
+- Node status is Online.
+- At least one executor is available.
+- Workspace is accessible.
+- Agent is not temporarily offline.
+
+IMPORTANT:
+
+The pipeline commands execute on the selected Jenkins agent.
+
+If you use a separate agent, Git and Bash must be installed
+on that agent as well.
+
+--------------------------------------------------
+5. VERIFY GIT INSTALLATION
+--------------------------------------------------
+
+Open the terminal on the Jenkins machine or agent.
+
+Execute:
+
+git --version
+
+Expected output example:
+
+git version 2.x.x
+
+If Git is not installed, install Git.
+
+Ubuntu/Debian:
+
+sudo apt update
+
+sudo apt install git -y
+
+RHEL/Fedora:
+
+sudo dnf install git -y
+
+Windows:
+
+Download Git from:
+
+https://git-scm.com/downloads
+
+After installation, verify:
+
+git --version
+
+--------------------------------------------------
+6. VERIFY BASH INSTALLATION
+--------------------------------------------------
+
+Our practice project uses shell scripts.
+
+Verify Bash:
+
+bash --version
+
+Expected:
+
+GNU bash version information.
+
+For Ubuntu/Debian:
+
+sudo apt install bash -y
+
+IMPORTANT:
+
+If Jenkins runs on Windows, configure an appropriate
+Unix-like shell environment or adapt the scripts
+and Jenkinsfile to use PowerShell.
+
+--------------------------------------------------
+7. INSTALL REQUIRED JENKINS PLUGINS
+--------------------------------------------------
+
+Navigate to:
+
+Manage Jenkins
+    |
+    +-- Plugins
+            |
+            +-- Available Plugins
+
+Search and install the following plugins.
+
+A. PIPELINE
+
+Plugin Name:
+
+Pipeline
+
+Purpose:
+
+- Provides Jenkins Pipeline functionality.
+- Supports Declarative Pipeline.
+- Allows execution of pipeline stages.
+- Provides Pipeline-related job functionality.
+
+B. PIPELINE: MULTIBRANCH
+
+Plugin Name:
+
+Pipeline: Multibranch
+
+Purpose:
+
+- Provides Multibranch Pipeline project support.
+- Discovers branches from a source repository.
+- Creates individual branch jobs.
+- Executes Jenkinsfiles from discovered branches.
+
+C. GIT
+
+Plugin Name:
+
+Git
+
+Purpose:
+
+- Provides Git integration.
+- Allows Jenkins to clone repositories.
+- Supports Git checkout operations.
+- Supports Git-based source code management.
+
+D. GITHUB BRANCH SOURCE
+
+Plugin Name:
+
+GitHub Branch Source
+
+Purpose:
+
+- Connects Jenkins with GitHub repositories.
+- Discovers GitHub branches.
+- Supports pull request discovery.
+- Integrates GitHub branch source events.
+
+E. PIPELINE: STAGE VIEW
+
+Plugin Name:
+
+Pipeline: Stage View
+
+Purpose:
+
+- Displays pipeline stages graphically.
+- Shows individual stage execution status.
+- Helps identify failed stages.
+- Displays build execution history.
+
+OPTIONAL PLUGINS:
+
+F. PIPELINE GRAPH VIEW
+
+Purpose:
+
+- Provides an alternative graphical pipeline view.
+- Helps visualize pipeline execution flow.
+
+G. CREDENTIALS BINDING
+
+Purpose:
+
+- Allows secure credentials to be used inside pipelines.
+- Supports username/password and secret-text bindings.
+- Helps avoid hardcoding credentials.
+
+NOTE:
+
+Some plugins may already be installed.
+
+Do not install duplicate plugins.
+
+Jenkins automatically handles required plugin dependencies.
+
+--------------------------------------------------
+8. INSTALL PLUGINS
+--------------------------------------------------
+
+Follow these steps:
+
+1. Open Manage Jenkins.
+2. Click Plugins.
+3. Open Available Plugins.
+4. Search for Pipeline.
+5. Select the plugin.
+6. Repeat for the remaining required plugins.
+7. Click Install.
+
+Wait until installation completes.
+
+If Jenkins requests a restart:
+
+Restart Jenkins during an appropriate maintenance window.
+
+After restarting, login again.
+
+--------------------------------------------------
+9. VERIFY INSTALLED PLUGINS
+--------------------------------------------------
+
+Navigate to:
+
+Manage Jenkins
+    |
+    +-- Plugins
+            |
+            +-- Installed Plugins
+
+Search for:
+
+- Pipeline
+- Pipeline: Multibranch
+- Git
+- GitHub Branch Source
+- Pipeline: Stage View
+- Credentials Binding (optional)
+- Pipeline Graph View (optional)
+
+Verify that the required plugins are installed
+and enabled.
+
+--------------------------------------------------
+10. VERIFY GIT CONFIGURATION IN JENKINS
+--------------------------------------------------
+
+Navigate to:
+
+Manage Jenkins
+    |
+    +-- Tools
+
+Find:
+
+Git installations
+
+Verify that Jenkins can locate Git.
+
+If Git is installed but not detected:
+
+1. Add a Git installation if needed.
+2. Provide the Git executable path.
+3. Save the configuration.
+
+Example Linux Git path:
+
+/usr/bin/git
+
+Example Windows Git path:
+
+C:\Program Files\Git\bin\git.exe
+
+The actual path depends on your installation.
+
+--------------------------------------------------
+11. VERIFY CREDENTIALS SECTION
+--------------------------------------------------
+
+Navigate to:
+
+Manage Jenkins
+    |
+    +-- Credentials
+
+Check the available credential stores.
+
+For a public GitHub repository:
+
+Anonymous read access is generally sufficient.
+
+For a private GitHub repository:
+
+You will need suitable GitHub authentication.
+
+Recommended options:
+
+- GitHub App credentials.
+- Personal Access Token where supported.
+
+Never store GitHub tokens directly inside Jenkinsfile.
+
+Never commit passwords or tokens into GitHub.
+
+--------------------------------------------------
+12. IMPORTANT JENKINS SETTINGS
+--------------------------------------------------
+
+For this practice project:
+
+- Use an available Jenkins executor.
+- Verify Git installation.
+- Verify Bash installation.
+- Keep the required plugins enabled.
+- Ensure Jenkins can access GitHub.
+- Ensure the Jenkins agent can access the repository.
+- Ensure the workspace is writable.
+
+Do not configure unnecessary global security changes.
+
+Do not disable Jenkins security.
+
+Do not expose Jenkins publicly without proper authentication
+and HTTPS protection.
+
+--------------------------------------------------
+13. PHASE 2 VERIFICATION CHECKLIST
+--------------------------------------------------
+
+JENKINS:
+
+[ ] Jenkins dashboard accessible.
+[ ] Login successful.
+[ ] Jenkins version verified.
+[ ] Jenkins node online.
+[ ] Executor available.
+[ ] Workspace accessible.
+
+TOOLS:
+
+[ ] Git installed.
+[ ] Git version verified.
+[ ] Bash installed.
+[ ] Bash version verified.
+
+PLUGINS:
+
+[ ] Pipeline installed.
+[ ] Pipeline: Multibranch installed.
+[ ] Git installed.
+[ ] GitHub Branch Source installed.
+[ ] Pipeline: Stage View installed.
+[ ] Credentials Binding installed (optional).
+[ ] Pipeline Graph View installed (optional).
+
+CONFIGURATION:
+
+[ ] Git installation verified in Jenkins.
+[ ] Credentials section checked.
+[ ] GitHub repository accessibility verified.
+[ ] Jenkins agent ready.
+
+--------------------------------------------------
+14. EXPECTED RESULT
+--------------------------------------------------
+
+At the end of Phase 2:
+
+Jenkins should be ready to connect to GitHub.
+
+The required plugins should be installed.
+
+The Jenkins agent should be online.
+
+Git and Bash should be available.
+
+No Multibranch Pipeline project has been created yet.
+
+We will create the actual Multibranch Pipeline project
+in the next phase.
+
+END OF PHASE 2
+
+
+# PHASE 3 - CREATE MULTIBRANCH PIPELINE PROJECT IN JENKINS
+
+## 1. OBJECTIVE
+
+In this phase, we will create one Jenkins Multibranch
+Pipeline project and connect it to our GitHub repository.
+
+GitHub Repository:
+
+https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Jenkins Project Name:
+
+jenkins-multibranch-practice
+
+Project Type:
+
+Multibranch Pipeline
+
+Expected result:
+
+Jenkins should connect to GitHub, scan the repository,
+discover all five branches and create individual branch jobs.
+
+--------------------------------------------------
+2. OPEN JENKINS DASHBOARD
+--------------------------------------------------
+
+Open:
+
+http://localhost:8080
+
+Login to Jenkins.
+
+You should see the Jenkins Dashboard.
+
+--------------------------------------------------
+3. CREATE A NEW JENKINS PROJECT
+--------------------------------------------------
+
+Step 1:
+
+On the Jenkins Dashboard, click:
+
+New Item
+
+Step 2:
+
+Enter the project name:
+
+jenkins-multibranch-practice
+
+Step 3:
+
+Under the project type selection, choose:
+
+Multibranch Pipeline
+
+IMPORTANT:
+
+Do not select:
+
+- Freestyle Project
+- Pipeline
+- Multi-configuration Project
+
+We specifically need:
+
+Multibranch Pipeline
+
+Step 4:
+
+Click:
+
+OK
+
+Jenkins will open the Multibranch Pipeline configuration page.
+
+--------------------------------------------------
+4. CONFIGURE GENERAL SETTINGS
+--------------------------------------------------
+
+On the configuration page, locate:
+
+General
+
+Description:
+
+Jenkins Multibranch Pipeline practice project
+integrated with GitHub.
+
+You can also add a display name if required.
+
+Keep the remaining general settings at their defaults
+for this initial practice.
+
+--------------------------------------------------
+5. CONFIGURE BRANCH SOURCE
+--------------------------------------------------
+
+Locate:
+
+Branch Sources
+
+Click:
+
+Add source
+
+Select:
+
+GitHub
+
+Depending on your installed plugin version,
+the available fields may vary slightly.
+
+Configure the following:
+
+Credentials:
+
+For a public GitHub repository, anonymous read access
+is generally sufficient.
+
+For a private repository, select suitable GitHub credentials.
+
+Repository HTTPS URL:
+
+https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Owner:
+
+dillibabugs
+
+Repository:
+
+jenkins-multibranch-practice
+
+IMPORTANT:
+
+The GitHub Branch Source configuration may show
+Owner and Repository fields instead of a single URL field.
+
+Use the fields presented by your installed plugin version.
+
+--------------------------------------------------
+6. CONFIGURE GITHUB CREDENTIALS
+--------------------------------------------------
+
+For a PUBLIC repository:
+
+You can initially leave credentials empty if
+the GitHub Branch Source configuration supports
+anonymous repository access.
+
+For a PRIVATE repository:
+
+You need authentication.
+
+Recommended approach:
+
+Use a GitHub App credential with the required
+repository permissions.
+
+A Personal Access Token may also be used
+where supported.
+
+Typical required read permissions include:
+
+- Repository metadata.
+- Contents.
+- Branches.
+- Pull requests, if pull request discovery is enabled.
+
+For webhook management, additional permissions
+may be required.
+
+Never paste tokens into the Jenkinsfile.
+
+Never commit tokens into GitHub.
+
+--------------------------------------------------
+7. CONFIGURE BRANCH DISCOVERY
+--------------------------------------------------
+
+Under Branch Sources, locate:
+
+Behaviors
+
+or:
+
+Discover Branches
+
+Click:
+
+Add
+
+Select:
+
+Discover branches
+
+For the initial exercise, configure discovery
+to include all branches.
+
+Do not add branch filters at this stage.
+
+We want Jenkins to discover:
+
+1. development
+2. qa
+3. integration
+4. staging
+5. main
+
+IMPORTANT:
+
+If you configure an include/exclude filter,
+make sure it does not accidentally exclude
+any of our five branches.
+
+--------------------------------------------------
+8. CONFIGURE BUILD CONFIGURATION
+--------------------------------------------------
+
+Locate:
+
+Build Configuration
+
+Find:
+
+Script Path
+
+Set:
+
+Jenkinsfile
+
+IMPORTANT:
+
+Our Jenkinsfile must be located in the root
+of every Git branch.
+
+Correct structure:
+
+jenkins-multibranch-practice/
+|
++-- Jenkinsfile
+|
++-- config/
+|
++-- scripts/
+|
++-- src/
+
+Incorrect structure:
+
+jenkins-multibranch-practice/
+|
++-- pipeline/
+        |
+        +-- Jenkinsfile
+
+For our project, keep the Script Path as:
+
+Jenkinsfile
+
+Lightweight Checkout:
+
+Keep the default setting initially.
+
+Lightweight checkout allows Jenkins to retrieve
+the Jenkinsfile without performing a full workspace
+checkout first, where supported.
+
+--------------------------------------------------
+9. CONFIGURE SCAN MULTIBRANCH PIPELINE TRIGGERS
+--------------------------------------------------
+
+Locate:
+
+Scan Multibranch Pipeline Triggers
+
+Enable:
+
+Periodically if not otherwise run
+
+Suggested interval:
+
+5 minutes
+
+Cron expression:
+
+H/5 * * * *
+
+This configures Jenkins to periodically scan
+the repository for branch changes.
+
+IMPORTANT:
+
+Repository scanning and pipeline execution are different.
+
+Scanning:
+
+- Discovers new branches.
+- Detects deleted branches.
+- Checks branch revisions.
+- Identifies branches containing Jenkinsfiles.
+
+Pipeline execution:
+
+- Checks out the branch.
+- Executes its Jenkinsfile.
+- Runs the pipeline stages.
+
+For our initial learning, periodic scanning is sufficient.
+
+We will configure GitHub webhooks in a later phase.
+
+--------------------------------------------------
+10. REVIEW ALL CONFIGURATION
+--------------------------------------------------
+
+Before saving, verify:
+
+Project Name:
+
+jenkins-multibranch-practice
+
+Project Type:
+
+Multibranch Pipeline
+
+Repository Owner:
+
+dillibabugs
+
+Repository Name:
+
+jenkins-multibranch-practice
+
+Branch Source:
+
+GitHub
+
+Branch Discovery:
+
+Discover all branches
+
+Script Path:
+
+Jenkinsfile
+
+Periodic Scanning:
+
+Enabled
+
+Interval:
+
+5 minutes
+
+--------------------------------------------------
+11. SAVE THE CONFIGURATION
+--------------------------------------------------
+
+Click:
+
+Save
+
+Jenkins will open the newly created Multibranch
+Pipeline project page.
+
+Depending on the plugin version and configuration,
+an initial branch indexing operation may start automatically.
+
+--------------------------------------------------
+12. MANUALLY SCAN THE GITHUB REPOSITORY
+--------------------------------------------------
+
+Open the parent project:
+
+jenkins-multibranch-practice
+
+Locate:
+
+Scan Multibranch Pipeline Now
+
+Click it.
+
+Jenkins will scan the connected GitHub repository.
+
+Wait for indexing to finish.
+
+Refresh the page if required.
+
+--------------------------------------------------
+13. VERIFY BRANCH DISCOVERY
+--------------------------------------------------
+
+After successful indexing, Jenkins should display:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+    |
+    +-- qa
+    |
+    +-- integration
+    |
+    +-- staging
+    |
+    +-- main
+
+Each branch should appear as an individual
+branch job under the parent project.
+
+IMPORTANT:
+
+You created only ONE Jenkins project.
+
+Jenkins automatically created the individual
+branch jobs during repository indexing.
+
+You do not need to create five separate Jenkins jobs.
+
+--------------------------------------------------
+14. VERIFY BRANCH INDEXING LOG
+--------------------------------------------------
+
+Open the parent project.
+
+Locate:
+
+Scan Multibranch Pipeline Log
+
+Open the indexing log.
+
+Check for:
+
+- GitHub repository connection.
+- Repository scanning.
+- Branch discovery.
+- Jenkinsfile detection.
+- Branch job creation or update.
+
+If a branch is missing, investigate the indexing log.
+
+--------------------------------------------------
+15. VERIFY EACH BRANCH JOB
+--------------------------------------------------
+
+Open each branch individually.
+
+development
+
+qa
+
+integration
+
+staging
+
+main
+
+Check whether Jenkins recognizes the branch job.
+
+If a branch does not appear:
+
+1. Verify the branch exists in GitHub.
+2. Verify the branch contains Jenkinsfile.
+3. Verify branch discovery configuration.
+4. Verify repository credentials.
+5. Run Scan Multibranch Pipeline Now again.
+6. Review the indexing log.
+
+--------------------------------------------------
+16. UNDERSTAND THE JENKINS JOB STRUCTURE
+--------------------------------------------------
+
+Parent Project:
+
+jenkins-multibranch-practice
+
+Branch Jobs:
+
+jenkins-multibranch-practice/development
+
+jenkins-multibranch-practice/qa
+
+jenkins-multibranch-practice/integration
+
+jenkins-multibranch-practice/staging
+
+jenkins-multibranch-practice/main
+
+Each branch job maintains:
+
+- Independent build history.
+- Independent build numbers.
+- Independent build status.
+- Independent console output.
+- Independent pipeline execution.
+
+The parent project manages branch discovery.
+
+The individual branch jobs execute the pipelines.
+
+--------------------------------------------------
+17. PHASE 3 VERIFICATION CHECKLIST
+--------------------------------------------------
+
+[ ] Jenkins Dashboard opened.
+[ ] New Item selected.
+[ ] Project name entered.
+[ ] Multibranch Pipeline selected.
+[ ] Project created.
+[ ] GitHub Branch Source configured.
+[ ] Repository owner configured.
+[ ] Repository name configured.
+[ ] Credentials configured if required.
+[ ] Branch discovery enabled.
+[ ] All branches included.
+[ ] Script Path configured as Jenkinsfile.
+[ ] Periodic scanning configured.
+[ ] Configuration saved.
+[ ] Manual repository scan completed.
+[ ] Indexing log checked.
+[ ] development branch discovered.
+[ ] qa branch discovered.
+[ ] integration branch discovered.
+[ ] staging branch discovered.
+[ ] main branch discovered.
+
+--------------------------------------------------
+18. EXPECTED RESULT
+--------------------------------------------------
+
+One Jenkins Multibranch Pipeline project:
+
+jenkins-multibranch-practice
+
+Five discovered branch jobs:
+
+development
+qa
+integration
+staging
+main
+
+GitHub repository connected successfully.
+
+Jenkinsfile recognized in the branches.
+
+Jenkins is now ready for pipeline execution.
+
+IMPORTANT:
+
+Branch discovery does not guarantee that every
+pipeline build will succeed.
+
+The next phase will focus on running each branch,
+checking its build status, and reviewing Console Output.
+
+END OF PHASE 3
+
+
+
+# PHASE 4 - EXECUTE MULTIBRANCH PIPELINE AND MONITOR BUILDS
+
+## 1. OBJECTIVE
+
+In this phase, we will execute all five branch jobs
+that Jenkins discovered in Phase 3.
+
+We will learn:
+
+- How to manually trigger a pipeline.
+- Where to click Build Now.
+- How to check build status.
+- How to view Console Output.
+- How to check individual pipeline stages.
+- How to understand build history.
+- How to identify SUCCESS and FAILURE.
+
+GitHub Repository:
+
+https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Jenkins Parent Project:
+
+jenkins-multibranch-practice
+
+Branches:
+
+1. development
+2. qa
+3. integration
+4. staging
+5. main
+
+--------------------------------------------------
+2. OPEN JENKINS MULTIBRANCH PROJECT
+--------------------------------------------------
+
+Open:
+
+http://localhost:8080
+
+Login to Jenkins.
+
+Navigate:
+
+Jenkins Dashboard
+       |
+       v
+jenkins-multibranch-practice
+
+You should see the five discovered branch jobs.
+
+Expected:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+    |
+    +-- qa
+    |
+    +-- integration
+    |
+    +-- staging
+    |
+    +-- main
+
+IMPORTANT:
+
+The parent project is responsible for managing
+the discovered branches.
+
+Each branch is an independent Jenkins job.
+
+--------------------------------------------------
+3. UNDERSTAND WHERE TO CLICK BUILD NOW
+--------------------------------------------------
+
+We will run each branch separately.
+
+A. RUN DEVELOPMENT
+
+Navigate:
+
+jenkins-multibranch-practice
+       |
+       v
+development
+
+Open the development branch job.
+
+On the left-side menu, locate:
+
+Build Now
+
+Click:
+
+Build Now
+
+Jenkins will schedule a new build.
+
+B. RUN QA
+
+Navigate:
+
+jenkins-multibranch-practice
+       |
+       v
+qa
+
+Open the QA branch job.
+
+Click:
+
+Build Now
+
+C. RUN INTEGRATION
+
+Navigate:
+
+jenkins-multibranch-practice
+       |
+       v
+integration
+
+Open the Integration branch job.
+
+Click:
+
+Build Now
+
+D. RUN STAGING
+
+Navigate:
+
+jenkins-multibranch-practice
+       |
+       v
+staging
+
+Open the Staging branch job.
+
+Click:
+
+Build Now
+
+E. RUN MAIN
+
+Navigate:
+
+jenkins-multibranch-practice
+       |
+       v
+main
+
+Open the Main branch job.
+
+Click:
+
+Build Now
+
+IMPORTANT:
+
+For this learning project, Build Now runs the
+pipeline from the selected branch.
+
+Main should only simulate production execution.
+
+Do not connect this exercise to real production
+infrastructure or deployment credentials.
+
+--------------------------------------------------
+4. UNDERSTAND BUILD NUMBERS
+--------------------------------------------------
+
+Every branch maintains its own build history.
+
+Example:
+
+development:
+
+#1
+#2
+#3
+
+qa:
+
+#1
+#2
+
+integration:
+
+#1
+
+staging:
+
+#1
+
+main:
+
+#1
+
+IMPORTANT:
+
+Build numbers are independent for each branch.
+
+For example:
+
+development #1
+
+and
+
+qa #1
+
+are different Jenkins builds.
+
+--------------------------------------------------
+5. CHECK BUILD STATUS
+--------------------------------------------------
+
+After clicking Build Now, Jenkins schedules
+the pipeline execution.
+
+Open the selected branch job.
+
+Check:
+
+Build History
+
+Example:
+
+development
+    |
+    +-- #1 SUCCESS
+    +-- #2 SUCCESS
+    +-- #3 FAILURE
+
+Common status indicators:
+
+BLUE/GREEN:
+
+Successful build.
+
+RED:
+
+Failed build.
+
+GREY:
+
+Aborted or not executed, depending on the context.
+
+YELLOW:
+
+Unstable build, if configured.
+
+The exact appearance depends on Jenkins theme
+and status icon configuration.
+
+--------------------------------------------------
+6. OPEN INDIVIDUAL BUILD
+--------------------------------------------------
+
+Example:
+
+development -> #1
+
+Click the build number.
+
+Jenkins opens the build details page.
+
+You can see:
+
+- Build number.
+- Build status.
+- Build duration.
+- Started time.
+- Changes.
+- Console Output.
+- Pipeline stages.
+- Build-related actions.
+
+--------------------------------------------------
+7. VIEW CONSOLE OUTPUT
+--------------------------------------------------
+
+Inside the individual build page:
+
+Click:
+
+Console Output
+
+Console Output is one of the most important
+places for Jenkins troubleshooting.
+
+It displays:
+
+- Git checkout information.
+- Branch information.
+- Environment variables printed by Jenkinsfile.
+- Shell commands.
+- Build script output.
+- Test script output.
+- Validation output.
+- Errors and exceptions.
+- Final pipeline status.
+
+Example expected output:
+
+Started by user
+
+Checking out Git repository
+
+Branch: development
+
+Environment: DEV
+
+Configuration: config/dev.properties
+
+Stage: Initialize
+
+Stage: Checkout Validation
+
+Stage: Build
+
+Stage: Test
+
+Stage: Environment Validation
+
+Stage: Deploy Simulation
+
+Finished: SUCCESS
+
+The actual output depends on your Jenkinsfile
+and shell scripts.
+
+IMPORTANT:
+
+Always check Console Output when a pipeline fails.
+
+The first meaningful error usually helps identify
+the reason for failure.
+
+--------------------------------------------------
+8. VIEW GRAPHICAL PIPELINE STAGES
+--------------------------------------------------
+
+We installed:
+
+Pipeline: Stage View
+
+This plugin provides graphical pipeline visualization.
+
+Navigate:
+
+jenkins-multibranch-practice
+       |
+       v
+development
+
+Open the development branch job.
+
+After running a build, locate:
+
+Stage View
+
+Expected pipeline stages:
+
+1. Initialize
+2. Checkout Validation
+3. Build
+4. Test
+5. Environment Validation
+6. Deploy Simulation
+
+Each stage displays its execution status.
+
+Example:
+
++-------------------------+---------+
+| Stage                   | Status  |
++-------------------------+---------+
+| Initialize              | SUCCESS |
+| Checkout Validation     | SUCCESS |
+| Build                   | SUCCESS |
+| Test                    | SUCCESS |
+| Environment Validation  | SUCCESS |
+| Deploy Simulation       | SUCCESS |
++-------------------------+---------+
+
+Click an individual stage cell to inspect its logs,
+where supported by the view.
+
+--------------------------------------------------
+9. UNDERSTAND PIPELINE STAGE STATUS
+--------------------------------------------------
+
+SUCCESS:
+
+The stage completed successfully.
+
+FAILURE:
+
+The stage encountered an error.
+
+NOT EXECUTED:
+
+The stage did not run.
+
+This may happen when an earlier stage fails.
+
+Example:
+
+Initialize                  SUCCESS
+Checkout Validation         SUCCESS
+Build                       SUCCESS
+Test                        FAILURE
+Environment Validation      NOT EXECUTED
+Deploy Simulation           NOT EXECUTED
+
+In this example, the pipeline stopped at Test.
+
+--------------------------------------------------
+10. VERIFY ENVIRONMENT OUTPUT
+--------------------------------------------------
+
+Our Jenkinsfile uses:
+
+env.BRANCH_NAME
+
+to identify the currently executing branch.
+
+It maps the branch to an environment.
+
+Expected mapping:
+
+development -> DEV
+qa          -> QA
+integration -> INT
+staging     -> STAGE
+main        -> PROD
+
+The Jenkinsfile also selects the corresponding
+properties file.
+
+Expected output:
+
+DEVELOPMENT BUILD:
+
+Git Branch: development
+Environment: DEV
+Configuration: config/dev.properties
+
+QA BUILD:
+
+Git Branch: qa
+Environment: QA
+Configuration: config/qa.properties
+
+INTEGRATION BUILD:
+
+Git Branch: integration
+Environment: INT
+Configuration: config/integration.properties
+
+STAGING BUILD:
+
+Git Branch: staging
+Environment: STAGE
+Configuration: config/staging.properties
+
+MAIN BUILD:
+
+Git Branch: main
+Environment: PROD
+Configuration: config/prod.properties
+
+IMPORTANT:
+
+The exact output depends on the environment-selection
+logic implemented in your Jenkinsfile.
+
+--------------------------------------------------
+11. CHECK BUILD HISTORY FOR ALL BRANCHES
+--------------------------------------------------
+
+Repeat the following steps for each branch:
+
+1. Open the parent Multibranch Pipeline project.
+2. Open the branch job.
+3. Locate Build History.
+4. Check the latest build number.
+5. Check the build status.
+6. Open the build.
+7. Review Console Output.
+
+Perform this for:
+
+development
+qa
+integration
+staging
+main
+
+Each branch has an independent build history.
+
+--------------------------------------------------
+12. UNDERSTAND PARENT PROJECT STATUS
+--------------------------------------------------
+
+Navigate:
+
+Jenkins Dashboard
+       |
+       v
+jenkins-multibranch-practice
+
+The parent project provides an overview
+of its discovered branch jobs.
+
+Check:
+
+- Which branches have been discovered.
+- Which branches have recent builds.
+- Which branches have successful builds.
+- Which branches have failed builds.
+- Whether branch indexing has completed.
+
+For detailed logs, always open the individual
+branch job and its build number.
+
+--------------------------------------------------
+13. RUN THE SAME BRANCH AGAIN
+--------------------------------------------------
+
+Example:
+
+Open:
+
+jenkins-multibranch-practice/development
+
+Click:
+
+Build Now
+
+Jenkins creates the next build number.
+
+Example:
+
+#1 SUCCESS
+#2 SUCCESS
+
+You can compare both executions.
+
+Repeat this process for other branches if required.
+
+--------------------------------------------------
+14. ABORT A RUNNING BUILD
+--------------------------------------------------
+
+If a build is running and you want to stop it:
+
+1. Open the individual build.
+2. Locate the Stop or Abort action.
+3. Click it.
+4. Confirm if Jenkins asks.
+
+The build status should become ABORTED.
+
+IMPORTANT:
+
+Do not stop a build while it is performing
+an important operation on a real environment.
+
+Our current project uses deployment simulation.
+
+--------------------------------------------------
+15. TROUBLESHOOTING
+--------------------------------------------------
+
+ISSUE 1: Build Now is not visible.
+
+Check:
+
+- Whether you opened the individual branch job.
+- Whether your Jenkins user has build permission.
+- Whether the branch was successfully discovered.
+
+ISSUE 2: Build remains in the queue.
+
+Check:
+
+- Jenkins agent status.
+- Available executors.
+- Agent labels.
+- Existing running builds.
+
+ISSUE 3: Pipeline fails during checkout.
+
+Check:
+
+- Git installation.
+- Repository URL.
+- GitHub credentials.
+- Repository permissions.
+- Branch availability.
+
+ISSUE 4: Jenkinsfile not found.
+
+Check:
+
+- Filename is exactly Jenkinsfile.
+- Jenkinsfile exists in the branch.
+- Script Path is configured correctly.
+- Repository indexing completed.
+
+ISSUE 5: Shell script permission denied.
+
+Check executable permissions.
+
+Example:
+
+chmod +x scripts/*.sh
+
+ISSUE 6: Properties file not found.
+
+Check the selected configuration path.
+
+Example:
+
+config/dev.properties
+
+Make sure the file exists in the checked-out branch.
+
+ISSUE 7: Environment is not displayed.
+
+Check:
+
+- BRANCH_NAME variable.
+- Branch-to-environment mapping.
+- Jenkinsfile echo statements.
+- Console Output.
+
+ISSUE 8: Stage View is missing.
+
+Check:
+
+- Pipeline: Stage View plugin installed.
+- Pipeline build completed.
+- Jenkinsfile contains valid pipeline stages.
+- Browser refreshed.
+
+--------------------------------------------------
+16. PHASE 4 VERIFICATION CHECKLIST
+--------------------------------------------------
+
+PROJECT:
+
+[ ] Parent Multibranch Pipeline opened.
+[ ] All five branch jobs visible.
+
+MANUAL EXECUTION:
+
+[ ] Development Build Now executed.
+[ ] QA Build Now executed.
+[ ] Integration Build Now executed.
+[ ] Staging Build Now executed.
+[ ] Main Build Now executed.
+
+BUILD MONITORING:
+
+[ ] Development status checked.
+[ ] QA status checked.
+[ ] Integration status checked.
+[ ] Staging status checked.
+[ ] Main status checked.
+
+LOGS:
+
+[ ] Development Console Output reviewed.
+[ ] QA Console Output reviewed.
+[ ] Integration Console Output reviewed.
+[ ] Staging Console Output reviewed.
+[ ] Main Console Output reviewed.
+
+VISUALIZATION:
+
+[ ] Stage View opened.
+[ ] Pipeline stages identified.
+[ ] Stage status understood.
+[ ] Failed stage identification understood.
+
+ENVIRONMENT:
+
+[ ] DEV output verified.
+[ ] QA output verified.
+[ ] INT output verified.
+[ ] STAGE output verified.
+[ ] PROD output verified.
+
+--------------------------------------------------
+17. EXPECTED RESULT
+--------------------------------------------------
+
+One Jenkins Multibranch Pipeline project.
+
+Five individual branch jobs.
+
+Each branch can be manually executed.
+
+Each branch has its own build history.
+
+Each build has Console Output.
+
+Pipeline stages can be viewed graphically.
+
+Each branch displays its corresponding environment.
+
+We now understand manual pipeline execution
+and build monitoring.
+
+END OF PHASE 4
+
+
+# PHASE 5 - GITHUB WEBHOOK CONFIGURATION AND AUTOMATIC PIPELINE EXECUTION
+
+## 1. OBJECTIVE
+
+In this phase, we will configure GitHub Webhooks
+to automatically notify Jenkins when developers push
+new code to the GitHub repository.
+
+GitHub Repository:
+
+https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Jenkins Project:
+
+jenkins-multibranch-practice
+
+Branches:
+
+- development
+- qa
+- integration
+- staging
+- main
+
+Expected workflow:
+
+Developer pushes code
+        |
+        v
+GitHub receives commit
+        |
+        v
+GitHub sends webhook notification
+        |
+        v
+Jenkins receives notification
+        |
+        v
+Jenkins identifies the affected branch
+        |
+        v
+Jenkins schedules the pipeline
+        |
+        v
+Pipeline executes
+        |
+        v
+Build status and logs available in Jenkins
+
+IMPORTANT:
+
+A webhook sends an event notification.
+
+Jenkins still needs to process the event, identify
+the affected branch and schedule the appropriate build.
+
+--------------------------------------------------
+2. UNDERSTAND MANUAL VS AUTOMATIC EXECUTION
+--------------------------------------------------
+
+A. MANUAL EXECUTION
+
+Developer opens Jenkins
+        |
+        v
+Selects branch job
+        |
+        v
+Clicks Build Now
+        |
+        v
+Pipeline executes
+
+B. AUTOMATIC EXECUTION USING WEBHOOK
+
+Developer pushes code to GitHub
+        |
+        v
+GitHub sends webhook
+        |
+        v
+Jenkins receives event
+        |
+        v
+Affected branch build is scheduled
+        |
+        v
+Pipeline executes automatically
+
+Difference:
+
+Manual:
+
+A user must click Build Now.
+
+Webhook:
+
+A GitHub event can trigger processing automatically.
+
+--------------------------------------------------
+3. IMPORTANT REQUIREMENT BEFORE CONFIGURING WEBHOOK
+--------------------------------------------------
+
+Jenkins must be reachable from GitHub.
+
+Example local Jenkins URL:
+
+http://localhost:8080
+
+IMPORTANT:
+
+GitHub cannot access your computer using
+localhost:8080.
+
+Localhost refers to the machine making the request.
+
+For webhook integration, Jenkins needs an appropriately
+secured, externally reachable HTTPS endpoint.
+
+Example:
+
+https://jenkins.example.com
+
+Your actual public Jenkins URL will be different.
+
+Requirements:
+
+- Jenkins running.
+- HTTPS configured.
+- Public DNS or reachable public endpoint.
+- Firewall allows the required inbound traffic.
+- Jenkins authentication and security enabled.
+- GitHub webhook endpoint accessible.
+
+For a local learning environment, you can use
+a temporary secure tunneling service if permitted
+by your environment.
+
+Do not expose Jenkins directly to the internet
+without proper security controls.
+
+--------------------------------------------------
+4. VERIFY JENKINS GITHUB INTEGRATION
+--------------------------------------------------
+
+Before configuring GitHub, verify:
+
+Manage Jenkins
+    |
+    +-- Plugins
+            |
+            +-- Installed Plugins
+
+Check:
+
+- GitHub Branch Source
+- GitHub
+
+The GitHub plugin is commonly used for the standard
+/github-webhook/ endpoint.
+
+GitHub Branch Source also supports webhook-related
+integration and event processing.
+
+IMPORTANT:
+
+The webhook endpoint depends on the Jenkins integration
+you configured.
+
+For the standard Jenkins GitHub plugin webhook:
+
+/github-webhook/
+
+Use the endpoint documented for your actual integration.
+
+--------------------------------------------------
+5. CONFIGURE GITHUB WEBHOOK
+--------------------------------------------------
+
+Open GitHub:
+
+https://github.com/dillibabugs/jenkins-multibranch-practice
+
+Navigate:
+
+Repository
+    |
+    +-- Settings
+            |
+            +-- Webhooks
+                    |
+                    +-- Add webhook
+
+Configure the following.
+
+PAYLOAD URL:
+
+https://YOUR_JENKINS_PUBLIC_URL/github-webhook/
+
+Example format:
+
+https://jenkins.example.com/github-webhook/
+
+IMPORTANT:
+
+Replace the example with your actual reachable
+Jenkins URL.
+
+CONTENT TYPE:
+
+application/json
+
+SECRET:
+
+Configure a strong webhook secret where supported
+and verify that your integration validates it.
+
+EVENTS:
+
+Select:
+
+Just the push event
+
+ACTIVE:
+
+Enable the webhook.
+
+Finally click:
+
+Add webhook
+
+--------------------------------------------------
+6. UNDERSTAND WEBHOOK SETTINGS
+--------------------------------------------------
+
+PAYLOAD URL:
+
+The URL where GitHub sends event notifications.
+
+CONTENT TYPE:
+
+Specifies the payload format.
+
+application/json is recommended.
+
+SECRET:
+
+A shared secret used to authenticate webhook payloads
+when supported by the configured integration.
+
+EVENT SELECTION:
+
+Determines which GitHub events generate notifications.
+
+For our initial exercise, push events are sufficient.
+
+ACTIVE:
+
+Controls whether GitHub sends webhook notifications.
+
+--------------------------------------------------
+7. VERIFY WEBHOOK CREATION
+--------------------------------------------------
+
+After creating the webhook:
+
+Navigate:
+
+GitHub Repository
+    |
+    +-- Settings
+            |
+            +-- Webhooks
+
+Open the webhook you created.
+
+Verify:
+
+- Payload URL.
+- Content type.
+- Active status.
+- Selected events.
+
+Find:
+
+Recent Deliveries
+
+This section displays webhook delivery attempts.
+
+--------------------------------------------------
+8. UNDERSTAND RECENT DELIVERIES
+--------------------------------------------------
+
+Open:
+
+GitHub
+    |
+    +-- Settings
+            |
+            +-- Webhooks
+                    |
+                    +-- Recent Deliveries
+
+Check:
+
+- Event type.
+- Request payload.
+- Delivery time.
+- Response status.
+- Response details.
+
+Typical successful HTTP response:
+
+200 OK
+
+IMPORTANT:
+
+A successful HTTP response indicates that the endpoint
+accepted the request.
+
+It does not necessarily prove that the correct
+Jenkins branch pipeline completed successfully.
+
+Always verify the corresponding build in Jenkins.
+
+--------------------------------------------------
+9. TEST AUTOMATIC PIPELINE EXECUTION
+--------------------------------------------------
+
+We will test the development branch first.
+
+Open your local project directory.
+
+Switch to development:
+
+git switch development
+
+Modify:
+
+src/application.txt
+
+Add:
+
+GitHub webhook testing
+
+Save the file.
+
+Check changes:
+
+git status
+
+Add the changes:
+
+git add src/application.txt
+
+Commit:
+
+git commit -m "Test GitHub webhook integration"
+
+Push:
+
+git push origin development
+
+Expected workflow:
+
+Git push
+    |
+    v
+GitHub receives commit
+    |
+    v
+GitHub sends push event
+    |
+    v
+Jenkins processes event
+    |
+    v
+Development branch build is scheduled
+    |
+    v
+Development pipeline executes
+
+--------------------------------------------------
+10. VERIFY AUTOMATIC BUILD IN JENKINS
+--------------------------------------------------
+
+Open Jenkins:
+
+http://localhost:8080
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+
+Check:
+
+Build History
+
+A new build should appear if the webhook integration
+successfully triggered the branch build.
+
+Example:
+
+#1 SUCCESS
+#2 SUCCESS
+
+Open the latest build.
+
+Check:
+
+Console Output
+
+Verify:
+
+- Correct Git commit checked out.
+- Branch name is development.
+- Environment is DEV.
+- Correct properties file selected.
+- Pipeline stages executed.
+- Final build status.
+
+Expected environment output:
+
+Git Branch: development
+Environment: DEV
+Configuration: config/dev.properties
+
+--------------------------------------------------
+11. TEST OTHER BRANCHES
+--------------------------------------------------
+
+After successful development testing,
+repeat the same procedure for the other branches.
+
+QA:
+
+git switch qa
+
+Modify a file.
+
+git add .
+
+git commit -m "Test QA webhook"
+
+git push origin qa
+
+Expected:
+
+QA branch build scheduled.
+
+Environment:
+
+QA
+
+Integration:
+
+git switch integration
+
+Modify a file.
+
+git add .
+
+git commit -m "Test integration webhook"
+
+git push origin integration
+
+Expected:
+
+Integration branch build scheduled.
+
+Environment:
+
+INT
+
+Staging:
+
+git switch staging
+
+Modify a file.
+
+git add .
+
+git commit -m "Test staging webhook"
+
+git push origin staging
+
+Expected:
+
+Staging branch build scheduled.
+
+Environment:
+
+STAGE
+
+Main:
+
+git switch main
+
+Modify a file.
+
+git add .
+
+git commit -m "Test main webhook"
+
+git push origin main
+
+Expected:
+
+Main branch build scheduled.
+
+Environment:
+
+PROD
+
+IMPORTANT:
+
+For main, only use the safe learning pipeline.
+Do not connect this exercise to actual production deployment.
+
+--------------------------------------------------
+12. UNDERSTAND WEBHOOK VS PERIODIC SCANNING
+--------------------------------------------------
+
+WEBHOOK:
+
+GitHub sends an event when a configured action occurs.
+
+Advantages:
+
+- Event-driven notification.
+- Faster response.
+- No need to wait for the next scheduled scan
+  when event processing is configured correctly.
+
+PERIODIC MULTIBRANCH SCANNING:
+
+Jenkins periodically scans the repository.
+
+Example cron expression:
+
+H/5 * * * *
+
+Meaning:
+
+Approximately every five minutes, Jenkins checks
+the repository for branch indexing changes.
+
+Advantages:
+
+- Discovers newly created branches.
+- Detects deleted branches.
+- Checks branch revisions.
+- Provides periodic repository indexing.
+
+IMPORTANT:
+
+Multibranch scanning and branch build scheduling
+are separate activities.
+
+A branch scan does not always mean every branch
+will receive a new build.
+
+--------------------------------------------------
+13. UNDERSTAND pollSCM
+--------------------------------------------------
+
+Jenkins Pipeline also supports SCM polling.
+
+Example:
+
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
+    stages {
+        stage('Example') {
+            steps {
+                echo 'SCM polling example'
+            }
+        }
+    }
+}
+
+pollSCM checks the configured source repository
+for changes on its polling schedule.
+
+IMPORTANT:
+
+Do not confuse the following:
+
+1. Periodic Multibranch scanning.
+2. Pipeline pollSCM.
+3. GitHub Webhook.
+
+They have different purposes.
+
+For this Multibranch Pipeline learning project,
+start with webhook integration and periodic indexing.
+
+Avoid configuring duplicate triggers unnecessarily.
+
+--------------------------------------------------
+14. TROUBLESHOOTING WEBHOOK ISSUES
+--------------------------------------------------
+
+ISSUE 1: GitHub cannot reach Jenkins.
+
+Check:
+
+- Jenkins public URL.
+- DNS resolution.
+- HTTPS certificate.
+- Firewall.
+- Reverse proxy.
+- Network access.
+
+ISSUE 2: GitHub webhook returns 404.
+
+Check:
+
+- Correct webhook endpoint.
+- Required Jenkins plugin.
+- Plugin integration.
+- Jenkins context path.
+
+ISSUE 3: GitHub webhook returns 403.
+
+Check:
+
+- Authentication.
+- CSRF configuration.
+- Webhook secret validation.
+- Reverse proxy configuration.
+- Security restrictions.
+
+Do not disable Jenkins security to solve this issue.
+
+ISSUE 4: Webhook returns 200 but no build starts.
+
+Check:
+
+- GitHub Branch Source configuration.
+- Repository connection.
+- Branch discovery.
+- Event processing logs.
+- Branch job configuration.
+- Whether the event relates to a discovered branch.
+- Whether the revision actually requires a new build.
+
+ISSUE 5: Only one branch is triggering.
+
+Check:
+
+- Whether the correct branch was pushed.
+- Branch discovery settings.
+- Webhook event payload.
+- GitHub repository connection.
+- Jenkins indexing log.
+
+ISSUE 6: Manual Build Now works but webhook does not.
+
+This usually means the pipeline itself works,
+but automatic event delivery or processing needs investigation.
+
+Check GitHub Recent Deliveries and Jenkins logs.
+
+--------------------------------------------------
+15. WEBHOOK SECURITY BEST PRACTICES
+--------------------------------------------------
+
+- Use HTTPS.
+- Use a strong webhook secret where supported.
+- Keep Jenkins authentication enabled.
+- Avoid exposing unnecessary Jenkins endpoints.
+- Grant minimum required GitHub permissions.
+- Never commit tokens or secrets to GitHub.
+- Do not store production passwords in properties files.
+- Keep production deployment restricted.
+- Monitor webhook delivery failures.
+
+--------------------------------------------------
+16. PHASE 5 VERIFICATION CHECKLIST
+--------------------------------------------------
+
+WEBHOOK CONFIGURATION:
+
+[ ] Jenkins externally reachable.
+[ ] HTTPS endpoint configured.
+[ ] GitHub integration verified.
+[ ] GitHub repository opened.
+[ ] Repository Settings opened.
+[ ] Webhooks section opened.
+[ ] Webhook created.
+[ ] Correct payload URL configured.
+[ ] application/json selected.
+[ ] Push event selected.
+[ ] Webhook active.
+[ ] Secret configured where supported.
+
+WEBHOOK TESTING:
+
+[ ] Development push tested.
+[ ] GitHub delivery verified.
+[ ] Jenkins development build triggered.
+[ ] Development Console Output checked.
+[ ] QA push tested.
+[ ] Integration push tested.
+[ ] Staging push tested.
+[ ] Main push tested safely.
+
+MONITORING:
+
+[ ] GitHub Recent Deliveries understood.
+[ ] HTTP response checked.
+[ ] Jenkins build history checked.
+[ ] Correct branch identified.
+[ ] Correct environment identified.
+[ ] Final build status checked.
+
+--------------------------------------------------
+17. EXPECTED RESULT
+--------------------------------------------------
+
+GitHub and Jenkins are integrated using webhooks.
+
+When a developer pushes code to a configured branch,
+GitHub can notify Jenkins.
+
+Jenkins processes the notification and schedules
+the relevant Multibranch Pipeline build.
+
+We can monitor the execution through:
+
+- Branch job.
+- Build History.
+- Console Output.
+- Stage View.
+- GitHub Recent Deliveries.
+
+END OF PHASE 5
+
+
+
+# PHASE 6 - MULTIBRANCH PIPELINE INDEXING AND BRANCH MANAGEMENT
+
+## 1. OBJECTIVE
+
+In this phase, we will understand how Jenkins manages
+Git branches after the Multibranch Pipeline project
+has been configured.
+
+We will learn:
+
+1. What branch indexing means.
+2. How Jenkins discovers new branches.
+3. How Jenkins detects deleted branches.
+4. How to manually trigger repository scanning.
+5. How to create a new branch and verify it in Jenkins.
+6. How to update an existing branch.
+7. How Jenkins handles branches without a Jenkinsfile.
+8. How to troubleshoot branch discovery issues.
+
+GitHub Repository:
+
+https://github.com/dillibabugs/jenkins-multibranch-practice.git
+
+Jenkins Parent Project:
+
+jenkins-multibranch-practice
+
+Existing branches:
+
+- development
+- qa
+- integration
+- staging
+- main
+
+--------------------------------------------------
+2. WHAT IS BRANCH INDEXING?
+--------------------------------------------------
+
+Branch indexing is the process through which Jenkins
+scans the configured Git repository and identifies
+the available branches.
+
+During indexing, Jenkins checks:
+
+- Which branches exist.
+- Which branches are new.
+- Which branches were deleted.
+- Whether a branch contains a Jenkinsfile.
+- Whether an existing branch has changed.
+- Whether a branch job needs to be created or updated.
+
+Example:
+
+GitHub Repository
+       |
+       v
+Jenkins Multibranch Pipeline
+       |
+       v
+Branch Indexing
+       |
+       +------------------+
+       |                  |
+       v                  v
+  Find branches       Find Jenkinsfile
+       |                  |
+       +---------+--------+
+                 |
+                 v
+          Create/update jobs
+                 |
+                 v
+          Schedule builds
+          when appropriate
+
+IMPORTANT:
+
+Branch indexing and pipeline execution are different.
+
+Indexing discovers and processes repository branches.
+
+Pipeline execution runs the Jenkinsfile for an eligible
+branch revision.
+
+--------------------------------------------------
+3. WHERE TO FIND BRANCH INDEXING IN JENKINS
+--------------------------------------------------
+
+Open Jenkins:
+
+http://localhost:8080
+
+Navigate:
+
+Jenkins Dashboard
+       |
+       v
+jenkins-multibranch-practice
+
+On the parent project page, locate:
+
+Scan Multibranch Pipeline Now
+
+Click it.
+
+Jenkins starts scanning the repository.
+
+Wait until the indexing operation completes.
+
+--------------------------------------------------
+4. VIEW BRANCH INDEXING LOG
+--------------------------------------------------
+
+Navigate:
+
+jenkins-multibranch-practice
+       |
+       v
+Scan Multibranch Pipeline Log
+
+Open the indexing log.
+
+Look for information related to:
+
+- GitHub repository connection.
+- Repository scanning.
+- Branch discovery.
+- Jenkinsfile detection.
+- Branch job creation.
+- Branch job updates.
+- Branch filtering.
+
+The exact log messages depend on the Jenkins
+and GitHub Branch Source plugin versions.
+
+IMPORTANT:
+
+The indexing log belongs to the parent Multibranch
+Pipeline project.
+
+It is different from an individual branch's
+Console Output.
+
+--------------------------------------------------
+5. UNDERSTAND AUTOMATIC BRANCH DISCOVERY
+--------------------------------------------------
+
+Our repository currently has five branches:
+
+development
+qa
+integration
+staging
+main
+
+Jenkins discovers these branches through the
+configured GitHub Branch Source.
+
+After successful indexing, the Jenkins structure
+should look like this:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+    |
+    +-- qa
+    |
+    +-- integration
+    |
+    +-- staging
+    |
+    +-- main
+
+Each discovered branch gets an individual branch job
+when it meets the configured discovery criteria.
+
+--------------------------------------------------
+6. CREATE A NEW TEST BRANCH
+--------------------------------------------------
+
+Now we will test automatic branch discovery.
+
+Create a temporary branch:
+
+feature-jenkins-test
+
+Open your local repository.
+
+Execute:
+
+git switch development
+
+Create the new branch:
+
+git switch -c feature-jenkins-test
+
+Make a small change:
+
+echo "Testing Jenkins branch discovery" >> src/application.txt
+
+Add the changes:
+
+git add .
+
+Commit:
+
+git commit -m "Add feature branch discovery test"
+
+Push:
+
+git push -u origin feature-jenkins-test
+
+Expected GitHub branches:
+
+development
+qa
+integration
+staging
+main
+feature-jenkins-test
+
+Verify the new branch in GitHub.
+
+--------------------------------------------------
+7. DISCOVER THE NEW BRANCH IN JENKINS
+--------------------------------------------------
+
+Open Jenkins.
+
+Navigate:
+
+jenkins-multibranch-practice
+
+Click:
+
+Scan Multibranch Pipeline Now
+
+Wait for indexing to finish.
+
+Refresh the parent project.
+
+Expected:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+    |
+    +-- qa
+    |
+    +-- integration
+    |
+    +-- staging
+    |
+    +-- main
+    |
+    +-- feature-jenkins-test
+
+IMPORTANT:
+
+The feature branch must contain a valid Jenkinsfile
+at the configured Script Path.
+
+Otherwise, Jenkins may discover the branch in the
+repository but not create an executable branch job.
+
+--------------------------------------------------
+8. VERIFY THE NEW BRANCH JOB
+--------------------------------------------------
+
+Open:
+
+feature-jenkins-test
+
+Check:
+
+- Branch job is visible.
+- Jenkinsfile is recognized.
+- Build history is available.
+- Branch name is correct.
+
+If an initial build was scheduled automatically,
+open that build.
+
+Otherwise, click:
+
+Build Now
+
+Open:
+
+Console Output
+
+Expected branch information:
+
+Branch: feature-jenkins-test
+
+IMPORTANT:
+
+Our five-environment mapping currently handles
+only development, qa, integration, staging and main.
+
+The new feature branch must have appropriate
+default environment handling in the Jenkinsfile.
+
+For example:
+
+FEATURE
+
+Do not assume an unmapped branch will automatically
+receive one of the five environment configurations.
+
+--------------------------------------------------
+9. UNDERSTAND WHAT HAPPENS WHEN AN EXISTING
+BRANCH IS UPDATED
+--------------------------------------------------
+
+Let's update the development branch.
+
+Switch to development:
+
+git switch development
+
+Modify:
+
+src/application.txt
+
+Add:
+
+Development branch update test
+
+Commit:
+
+git add .
+
+git commit -m "Update development branch"
+
+Push:
+
+git push origin development
+
+Expected:
+
+GitHub receives the new commit.
+
+Depending on webhook configuration:
+
+- Jenkins receives the push notification.
+- The branch source processes the event.
+- The development pipeline may be scheduled.
+
+Without a webhook:
+
+The next configured scan or another applicable
+trigger can detect the change.
+
+Verify:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+
+Open the latest build.
+
+Check:
+
+- Build number.
+- Commit information.
+- Console Output.
+- Environment.
+- Final status.
+
+--------------------------------------------------
+10. UNDERSTAND WHAT HAPPENS WHEN A BRANCH
+IS DELETED
+--------------------------------------------------
+
+Now we will remove our temporary branch.
+
+First, switch to another branch:
+
+git switch development
+
+Delete the remote temporary branch:
+
+git push origin --delete feature-jenkins-test
+
+Delete the local temporary branch:
+
+git branch -d feature-jenkins-test
+
+Verify remote branches:
+
+git branch -r
+
+The temporary branch should no longer appear.
+
+--------------------------------------------------
+11. REFLECT BRANCH DELETION IN JENKINS
+--------------------------------------------------
+
+Open:
+
+jenkins-multibranch-practice
+
+Click:
+
+Scan Multibranch Pipeline Now
+
+Wait for indexing.
+
+Refresh the parent project.
+
+Jenkins should recognize that the remote branch
+has been deleted.
+
+The branch job may be removed from the active
+Multibranch Pipeline view according to the
+orphaned item strategy.
+
+IMPORTANT:
+
+Deleting a Git branch does not necessarily mean
+all historical Jenkins build records are immediately
+deleted.
+
+Jenkins can retain orphaned branch jobs and their
+build history according to the configured strategy.
+
+--------------------------------------------------
+12. UNDERSTAND ORPHANED ITEM STRATEGY
+--------------------------------------------------
+
+An orphaned item is a branch job whose corresponding
+branch is no longer present in the repository.
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- Configure
+            |
+            +-- Orphaned Item Strategy
+
+Review the available settings.
+
+Depending on your Jenkins version, you may configure:
+
+- Whether old branch jobs are discarded.
+- How many old branch jobs are retained.
+- How long orphaned branch jobs are retained.
+
+For initial learning:
+
+Keep the default strategy.
+
+IMPORTANT:
+
+Do not immediately delete historical build records.
+
+They can be useful for troubleshooting and learning.
+
+--------------------------------------------------
+13. UNDERSTAND BRANCHES WITHOUT JENKINSFILE
+--------------------------------------------------
+
+Jenkins Multibranch Pipeline expects a Jenkinsfile
+at the configured Script Path.
+
+Our configured Script Path:
+
+Jenkinsfile
+
+If a branch does not contain this file:
+
+Jenkins may discover the branch but will not create
+a normal executable Pipeline branch job for it.
+
+Example:
+
+feature-without-jenkinsfile
+
+Repository:
+
+feature-without-jenkinsfile/
+    |
+    +-- README.md
+    |
+    +-- src/
+    |
+    +-- config/
+
+No Jenkinsfile exists.
+
+Expected:
+
+Jenkins cannot execute the Multibranch Pipeline
+from that branch.
+
+To fix:
+
+Add Jenkinsfile to the repository root.
+
+Commit and push the change.
+
+Run branch indexing again if required.
+
+--------------------------------------------------
+14. AUTOMATIC SCANNING VS MANUAL SCANNING
+--------------------------------------------------
+
+MANUAL SCANNING:
+
+Open parent project.
+
+Click:
+
+Scan Multibranch Pipeline Now
+
+Use when:
+
+- Testing new branch discovery.
+- Troubleshooting missing branches.
+- Verifying branch deletion.
+- Testing repository configuration.
+
+PERIODIC SCANNING:
+
+Configured under:
+
+Configure
+    |
+    +-- Scan Multibranch Pipeline Triggers
+
+Example:
+
+H/5 * * * *
+
+Use when:
+
+- You want Jenkins to periodically inspect
+  the repository.
+- You need fallback branch discovery.
+- Webhooks are not available.
+
+WEBHOOK:
+
+GitHub sends an event to Jenkins.
+
+Use when:
+
+- You want event-driven integration.
+- You want faster processing of GitHub changes.
+- The Jenkins endpoint is reachable from GitHub.
+
+IMPORTANT:
+
+A branch scan is not the same as a build.
+
+Jenkins may update branch indexing without
+executing every branch pipeline.
+
+--------------------------------------------------
+15. TROUBLESHOOTING BRANCH INDEXING
+--------------------------------------------------
+
+ISSUE 1: New branch is not visible.
+
+Check:
+
+- Branch was pushed to GitHub.
+- Correct repository is configured.
+- Discover branches behavior is enabled.
+- No branch filter excludes the branch.
+- Repository credentials work.
+- Indexing completed.
+
+ISSUE 2: Branch exists but no Jenkins job appears.
+
+Check:
+
+- Jenkinsfile exists in that branch.
+- Jenkinsfile is in the repository root.
+- Script Path is correct.
+- Branch discovery criteria.
+- Indexing log.
+
+ISSUE 3: Branch job exists but build fails.
+
+Check:
+
+- Jenkinsfile syntax.
+- Shell scripts.
+- Configuration files.
+- Agent availability.
+- Console Output.
+
+ISSUE 4: Deleted branch still appears.
+
+Check:
+
+- Repository branch was actually deleted.
+- Jenkins indexing completed.
+- Orphaned Item Strategy.
+- Branch job retention settings.
+
+ISSUE 5: Branch is discovered but not built.
+
+Check:
+
+- Whether automatic build scheduling is enabled
+  for the configured event.
+- Whether the branch revision changed.
+- Whether the indexing event qualifies for a build.
+- Whether the branch job has been suppressed
+  or disabled.
+- Jenkins queue and agent availability.
+
+--------------------------------------------------
+16. PHASE 6 VERIFICATION CHECKLIST
+--------------------------------------------------
+
+BRANCH INDEXING:
+
+[ ] Parent project opened.
+[ ] Manual scan executed.
+[ ] Branch indexing log reviewed.
+[ ] Existing five branches verified.
+
+NEW BRANCH:
+
+[ ] Temporary feature branch created.
+[ ] Feature branch pushed to GitHub.
+[ ] Jenkins indexing executed.
+[ ] New branch discovered.
+[ ] Jenkinsfile recognized.
+[ ] Branch job verified.
+
+BRANCH UPDATE:
+
+[ ] Development branch updated.
+[ ] Commit pushed to GitHub.
+[ ] Jenkins processed the update.
+[ ] Latest development build checked.
+
+BRANCH DELETION:
+
+[ ] Temporary branch deleted remotely.
+[ ] Temporary branch deleted locally.
+[ ] Jenkins indexing executed.
+[ ] Branch deletion reflected in Jenkins.
+[ ] Orphaned Item Strategy reviewed.
+
+ADDITIONAL UNDERSTANDING:
+
+[ ] Jenkinsfile requirement understood.
+[ ] Manual scanning understood.
+[ ] Periodic scanning understood.
+[ ] Webhook scanning understood.
+[ ] Branch discovery and build execution differentiated.
+
+--------------------------------------------------
+17. EXPECTED RESULT
+--------------------------------------------------
+
+You should now understand how Jenkins manages
+Git branches in a Multibranch Pipeline.
+
+You can:
+
+- Discover existing branches.
+- Detect new branches.
+- Update existing branch jobs.
+- Identify deleted branches.
+- Understand orphaned branch jobs.
+- Troubleshoot missing Jenkinsfiles.
+- Review indexing logs.
+
+Our original five branches remain:
+
+development
+qa
+integration
+staging
+main
+
+END OF PHASE 6
+
+
+# PHASE 7 - PIPELINE FAILURE HANDLING, DEBUGGING AND RECOVERY
+
+## 1. OBJECTIVE
+
+In this phase, we will intentionally introduce errors
+into our Jenkins Multibranch Pipeline and learn how
+to troubleshoot and recover from failures.
+
+We will practice:
+
+1. Understanding pipeline failures.
+2. Identifying failed stages.
+3. Reading Console Output.
+4. Introducing a shell script failure.
+5. Identifying the root cause.
+6. Fixing the issue.
+7. Triggering a new build.
+8. Comparing failed and successful builds.
+9. Understanding Jenkins post actions.
+10. Understanding build recovery.
+
+IMPORTANT:
+
+Perform all intentional failure testing in the
+development branch only.
+
+Do not introduce intentional failures into main.
+
+--------------------------------------------------
+2. UNDERSTAND PIPELINE FAILURE
+--------------------------------------------------
+
+A Jenkins pipeline can fail for different reasons.
+
+Examples:
+
+- Git checkout failure.
+- Jenkinsfile syntax error.
+- Missing configuration file.
+- Shell script permission issue.
+- Build command failure.
+- Test failure.
+- Agent unavailable.
+- Missing environment variables.
+
+Example pipeline:
+
+Initialize
+    |
+    v
+Checkout Validation
+    |
+    v
+Build
+    |
+    v
+Test
+    |
+    v
+Environment Validation
+    |
+    v
+Deploy Simulation
+
+If the Test stage fails, subsequent stages are
+normally skipped unless the Jenkinsfile defines
+special handling.
+
+--------------------------------------------------
+3. UNDERSTAND FAILURE STATUS
+--------------------------------------------------
+
+SUCCESS:
+
+All required pipeline stages completed successfully.
+
+FAILURE:
+
+The pipeline encountered an error.
+
+UNSTABLE:
+
+The build completed with an unstable result.
+
+ABORTED:
+
+The build was manually stopped or aborted.
+
+NOT EXECUTED:
+
+A stage was not executed.
+
+Example:
+
+Initialize                  SUCCESS
+Checkout Validation         SUCCESS
+Build                       SUCCESS
+Test                        FAILURE
+Environment Validation      NOT EXECUTED
+Deploy Simulation           NOT EXECUTED
+
+--------------------------------------------------
+4. OPEN DEVELOPMENT BRANCH
+--------------------------------------------------
+
+Open Jenkins:
+
+http://localhost:8080
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+
+Before testing:
+
+Verify the current development build is successful.
+
+Record the latest successful build number.
+
+Example:
+
+development #1 SUCCESS
+
+--------------------------------------------------
+5. INTRODUCE A TEST FAILURE
+--------------------------------------------------
+
+Open your local repository.
+
+Switch to development:
+
+git switch development
+
+Open:
+
+scripts/test.sh
+
+Temporarily modify the script to include:
+
+#!/bin/bash
+
+set -e
+
+echo "=================================="
+echo "Starting Test Execution"
+echo "Branch: ${BRANCH_NAME:-unknown}"
+echo "Environment: ${BUILD_ENV:-unknown}"
+echo "=================================="
+
+echo "Running validation tests..."
+
+exit 1
+
+echo "Tests completed successfully"
+
+IMPORTANT:
+
+The exit 1 command intentionally returns
+a non-zero exit code.
+
+The shell step will report failure to Jenkins.
+
+The final echo statement will not execute.
+
+This is a controlled failure for learning purposes.
+
+--------------------------------------------------
+6. COMMIT AND PUSH THE FAILURE CHANGE
+--------------------------------------------------
+
+Execute:
+
+git status
+
+Add the modified file:
+
+git add scripts/test.sh
+
+Commit:
+
+git commit -m "Test Jenkins pipeline failure handling"
+
+Push:
+
+git push origin development
+
+Depending on your webhook configuration,
+Jenkins may automatically schedule a build.
+
+Otherwise, open Jenkins manually.
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+
+Click:
+
+Build Now
+
+--------------------------------------------------
+7. VERIFY PIPELINE FAILURE
+--------------------------------------------------
+
+Open the latest development build.
+
+Check:
+
+Build History
+
+Expected:
+
+#1 SUCCESS
+#2 FAILURE
+
+The exact build numbers depend on your previous runs.
+
+Open the failed build.
+
+Click:
+
+Console Output
+
+Find the Test stage.
+
+Expected output will contain something similar to:
+
+Starting Test Execution
+
+Branch: development
+
+Environment: DEV
+
+Running validation tests...
+
+script returned exit code 1
+
+Finished: FAILURE
+
+IMPORTANT:
+
+The exact wording depends on the shell step
+and Jenkinsfile implementation.
+
+--------------------------------------------------
+8. IDENTIFY THE FAILED STAGE USING STAGE VIEW
+--------------------------------------------------
+
+Open:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+
+Locate:
+
+Stage View
+
+Expected:
+
+Initialize                  SUCCESS
+Checkout Validation         SUCCESS
+Build                       SUCCESS
+Test                        FAILURE
+Environment Validation      NOT EXECUTED
+Deploy Simulation           NOT EXECUTED
+
+Click the Test stage cell to inspect its logs,
+where supported.
+
+This is one of the main advantages of using
+graphical pipeline visualization.
+
+You can quickly identify where the pipeline failed.
+
+--------------------------------------------------
+9. FIND THE ROOT CAUSE
+--------------------------------------------------
+
+Open:
+
+Failed Build
+    |
+    +-- Console Output
+
+Search for:
+
+exit code 1
+
+Then review the preceding lines.
+
+Our intentional failure is:
+
+exit 1
+
+Root cause:
+
+The test script intentionally returned
+a non-zero exit status.
+
+Jenkins interpreted this as a failed shell step.
+
+IMPORTANT:
+
+Always identify the actual failing command
+instead of assuming that the last pipeline stage
+is responsible.
+
+--------------------------------------------------
+10. FIX THE ISSUE
+--------------------------------------------------
+
+Open:
+
+scripts/test.sh
+
+Remove the intentional failure.
+
+Replace the file with:
+
+#!/bin/bash
+
+set -e
+
+echo "=================================="
+echo "Starting Test Execution"
+echo "Branch: ${BRANCH_NAME:-unknown}"
+echo "Environment: ${BUILD_ENV:-unknown}"
+echo "=================================="
+
+echo "Running validation tests..."
+
+echo "Test 1: Application configuration"
+test -f src/application.txt
+
+echo "Test 2: Environment properties"
+test -f "${CONFIG_FILE}"
+
+echo "Test 3: Build script"
+test -f scripts/build.sh
+
+echo "All tests completed successfully"
+
+exit 0
+
+IMPORTANT:
+
+This example assumes CONFIG_FILE is exported
+to the shell environment by your Jenkinsfile.
+
+If your Jenkinsfile does not export it,
+use the appropriate environment variable configuration.
+
+--------------------------------------------------
+11. COMMIT THE FIX
+--------------------------------------------------
+
+Check the modified file:
+
+git status
+
+Add:
+
+git add scripts/test.sh
+
+Commit:
+
+git commit -m "Fix Jenkins test script failure"
+
+Push:
+
+git push origin development
+
+--------------------------------------------------
+12. RUN THE PIPELINE AGAIN
+--------------------------------------------------
+
+If GitHub webhook is configured:
+
+Wait for Jenkins to process the push event.
+
+Otherwise:
+
+Open:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+
+Click:
+
+Build Now
+
+Wait for execution.
+
+--------------------------------------------------
+13. VERIFY SUCCESSFUL RECOVERY
+--------------------------------------------------
+
+Open the latest development build.
+
+Check:
+
+Console Output
+
+Expected:
+
+Starting Test Execution
+
+Branch: development
+
+Environment: DEV
+
+Running validation tests...
+
+Test 1: Application configuration
+
+Test 2: Environment properties
+
+Test 3: Build script
+
+All tests completed successfully
+
+Finished: SUCCESS
+
+The exact output depends on your Jenkinsfile.
+
+--------------------------------------------------
+14. COMPARE FAILED AND SUCCESSFUL BUILDS
+--------------------------------------------------
+
+Open development Build History.
+
+Example:
+
+#1 SUCCESS
+#2 FAILURE
+#3 SUCCESS
+
+Open build #2.
+
+Review the failure.
+
+Open build #3.
+
+Review the successful execution.
+
+Compare:
+
+- Git commit.
+- Build number.
+- Build duration.
+- Console Output.
+- Failed stage.
+- Final status.
+
+This helps understand how Jenkins tracks
+pipeline execution over time.
+
+--------------------------------------------------
+15. UNDERSTAND POST ACTIONS
+--------------------------------------------------
+
+Declarative Pipeline supports post actions.
+
+Example:
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Running build'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline execution completed'
+        }
+
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed'
+        }
+
+        aborted {
+            echo 'Pipeline was aborted'
+        }
+
+        cleanup {
+            echo 'Performing cleanup'
+        }
+    }
+}
+
+Common post conditions:
+
+always:
+
+Runs regardless of the final build status.
+
+success:
+
+Runs when the pipeline succeeds.
+
+failure:
+
+Runs when the pipeline fails.
+
+aborted:
+
+Runs when the pipeline is aborted.
+
+cleanup:
+
+Runs after other post conditions.
+
+IMPORTANT:
+
+Post actions are useful for notifications,
+cleanup and reporting.
+
+--------------------------------------------------
+16. UNDERSTAND RETRY AND TIMEOUT
+--------------------------------------------------
+
+Jenkins provides retry and timeout options.
+
+Example retry:
+
+stage('Test') {
+    steps {
+        retry(2) {
+            sh 'bash scripts/test.sh'
+        }
+    }
+}
+
+This retries the enclosed operation
+when it fails.
+
+Example timeout:
+
+stage('Build') {
+    steps {
+        timeout(time: 5, unit: 'MINUTES') {
+            sh 'bash scripts/build.sh'
+        }
+    }
+}
+
+This limits how long the enclosed operation
+can run.
+
+IMPORTANT:
+
+Use retry only when retrying is appropriate.
+
+Do not automatically retry every failure.
+
+For example, a syntax error will not normally
+be fixed by retrying the same command.
+
+--------------------------------------------------
+17. UNDERSTAND WHEN TO CHECK EACH LOG
+--------------------------------------------------
+
+A. MULTIBRANCH INDEXING LOG
+
+Location:
+
+Parent Multibranch Pipeline
+    |
+    +-- Scan Multibranch Pipeline Log
+
+Use for:
+
+- Repository connection problems.
+- Branch discovery issues.
+- Jenkinsfile detection.
+- Branch job creation.
+
+B. BRANCH BUILD CONSOLE OUTPUT
+
+Location:
+
+Branch Job
+    |
+    +-- Build Number
+            |
+            +-- Console Output
+
+Use for:
+
+- Git checkout failures.
+- Shell script errors.
+- Build failures.
+- Test failures.
+- Environment configuration issues.
+
+C. STAGE VIEW
+
+Location:
+
+Individual branch job.
+
+Use for:
+
+- Identifying failed stages.
+- Reviewing execution status.
+- Understanding pipeline flow.
+
+D. JENKINS SYSTEM LOG
+
+Location:
+
+Manage Jenkins
+    |
+    +-- System Log
+
+Use for:
+
+- Jenkins-level errors.
+- Plugin problems.
+- Integration problems.
+- Background processing issues.
+
+--------------------------------------------------
+18. TROUBLESHOOTING REFERENCE
+--------------------------------------------------
+
+ISSUE 1: Jenkinsfile syntax error.
+
+Check:
+
+- Declarative Pipeline syntax.
+- Missing braces.
+- Incorrect stage structure.
+- Incorrect variable references.
+
+ISSUE 2: Shell script returns exit code 1.
+
+Check:
+
+- Failed command.
+- File paths.
+- Script conditions.
+- Required environment variables.
+
+ISSUE 3: Properties file missing.
+
+Check:
+
+- CONFIG_FILE value.
+- Current branch.
+- Git checkout.
+- Configuration directory.
+
+ISSUE 4: Permission denied.
+
+Check:
+
+chmod +x scripts/*.sh
+
+ISSUE 5: Agent offline.
+
+Navigate:
+
+Manage Jenkins
+    |
+    +-- Nodes
+
+Verify the agent is online.
+
+ISSUE 6: Build stuck in queue.
+
+Check:
+
+- Executor availability.
+- Agent labels.
+- Running jobs.
+- Queue restrictions.
+
+ISSUE 7: Webhook does not trigger a new build.
+
+Check:
+
+- GitHub Recent Deliveries.
+- Webhook endpoint.
+- GitHub Branch Source integration.
+- Jenkins event processing.
+- Branch job status.
+
+--------------------------------------------------
+19. PHASE 7 VERIFICATION CHECKLIST
+--------------------------------------------------
+
+FAILURE TESTING:
+
+[ ] Development branch selected.
+[ ] Current successful build recorded.
+[ ] Test script modified.
+[ ] Intentional failure added.
+[ ] Failure committed.
+[ ] Changes pushed.
+[ ] Jenkins build executed.
+[ ] Build status shows FAILURE.
+[ ] Console Output reviewed.
+[ ] Failed stage identified.
+
+RECOVERY:
+
+[ ] Intentional failure removed.
+[ ] Test script corrected.
+[ ] Fix committed.
+[ ] Changes pushed.
+[ ] New Jenkins build executed.
+[ ] Build status shows SUCCESS.
+[ ] Console Output reviewed.
+
+JENKINS UNDERSTANDING:
+
+[ ] SUCCESS understood.
+[ ] FAILURE understood.
+[ ] UNSTABLE understood.
+[ ] ABORTED understood.
+[ ] Stage View understood.
+[ ] Console Output understood.
+[ ] Post actions understood.
+[ ] Retry understood.
+[ ] Timeout understood.
+
+--------------------------------------------------
+20. EXPECTED RESULT
+--------------------------------------------------
+
+You should now understand how to troubleshoot
+a failed Jenkins Multibranch Pipeline.
+
+You have practiced:
+
+- Introducing a controlled failure.
+- Identifying the failed stage.
+- Reading Console Output.
+- Finding the root cause.
+- Correcting the script.
+- Running the pipeline again.
+- Verifying successful recovery.
+- Understanding Jenkins post actions.
+
+IMPORTANT:
+
+Keep the development branch healthy after testing.
+
+Do not leave the intentional exit 1 command
+in the final repository.
+
+END OF PHASE 7
+
+
+
+# PHASE 8 - END-TO-END VALIDATION AND FINAL PROJECT VERIFICATION
+
+## 1. OBJECTIVE
+
+In this final phase, we will validate the complete
+Jenkins Multibranch Pipeline setup.
+
+We will verify:
+
+1. GitHub repository structure.
+2. All five Git branches.
+3. Jenkins Multibranch Pipeline configuration.
+4. Branch discovery.
+5. Environment-specific properties files.
+6. Manual pipeline execution.
+7. Automatic pipeline execution.
+8. Graphical pipeline stages.
+9. Console Output.
+10. Build history and final status.
+
+At the end, we should have a working Jenkins
+Multibranch Pipeline learning project.
+
+--------------------------------------------------
+2. VERIFY GITHUB REPOSITORY
+--------------------------------------------------
+
+Open:
+
+https://github.com/dillibabugs/jenkins-multibranch-practice
+
+Check the repository structure.
+
+Expected:
+
+jenkins-multibranch-practice/
+|
++-- Jenkinsfile
+|
++-- README.md
+|
++-- config/
+|   |
+|   +-- dev.properties
+|   +-- qa.properties
+|   +-- integration.properties
+|   +-- staging.properties
+|   +-- prod.properties
+|
++-- scripts/
+|   |
+|   +-- build.sh
+|   +-- test.sh
+|   +-- deploy.sh
+|   +-- validate.sh
+|
++-- src/
+|   |
+|   +-- application.txt
+|
++-- .gitignore
+
+IMPORTANT:
+
+Jenkinsfile must be present in the root
+of every branch.
+
+--------------------------------------------------
+3. VERIFY ALL FIVE GITHUB BRANCHES
+--------------------------------------------------
+
+Open:
+
+GitHub Repository
+    |
+    +-- Branches
+
+Verify:
+
+1. development
+2. qa
+3. integration
+4. staging
+5. main
+
+All five branches should exist remotely.
+
+Run locally:
+
+git branch -a
+
+Expected:
+
+development
+qa
+integration
+staging
+main
+
+Remote branches should also appear under:
+
+remotes/origin/
+
+--------------------------------------------------
+4. VERIFY BRANCH CONFIGURATION FILES
+--------------------------------------------------
+
+Check that all five properties files exist
+in every branch.
+
+Required files:
+
+config/dev.properties
+
+config/qa.properties
+
+config/integration.properties
+
+config/staging.properties
+
+config/prod.properties
+
+Expected branch mapping:
+
+development:
+config/dev.properties
+
+qa:
+config/qa.properties
+
+integration:
+config/integration.properties
+
+staging:
+config/staging.properties
+
+main:
+config/prod.properties
+
+IMPORTANT:
+
+The files should initially exist in all five branches.
+
+The Jenkinsfile selects the appropriate properties
+file according to BRANCH_NAME.
+
+--------------------------------------------------
+5. VERIFY ENVIRONMENT CONFIGURATION
+--------------------------------------------------
+
+Review the environment values.
+
+Example:
+
+DEV:
+
+ENVIRONMENT=DEV
+APP_NAME=jenkins-practice
+SERVER_PORT=8081
+LOG_LEVEL=DEBUG
+DEPLOYMENT_ENABLED=true
+
+QA:
+
+ENVIRONMENT=QA
+APP_NAME=jenkins-practice
+SERVER_PORT=8082
+LOG_LEVEL=INFO
+DEPLOYMENT_ENABLED=true
+
+INTEGRATION:
+
+ENVIRONMENT=INT
+APP_NAME=jenkins-practice
+SERVER_PORT=8083
+LOG_LEVEL=INFO
+DEPLOYMENT_ENABLED=true
+
+STAGING:
+
+ENVIRONMENT=STAGE
+APP_NAME=jenkins-practice
+SERVER_PORT=8084
+LOG_LEVEL=WARN
+DEPLOYMENT_ENABLED=true
+
+PRODUCTION:
+
+ENVIRONMENT=PROD
+APP_NAME=jenkins-practice
+SERVER_PORT=8085
+LOG_LEVEL=ERROR
+DEPLOYMENT_ENABLED=false
+
+IMPORTANT:
+
+These are practice values.
+
+Do not store real passwords, access tokens,
+private keys or production secrets in properties files.
+
+--------------------------------------------------
+6. VERIFY JENKINS MULTIBRANCH PROJECT
+--------------------------------------------------
+
+Open:
+
+http://localhost:8080
+
+Navigate:
+
+jenkins-multibranch-practice
+
+Verify:
+
+- Project type is Multibranch Pipeline.
+- GitHub repository is configured.
+- Correct repository owner is configured.
+- Branch discovery is enabled.
+- Jenkinsfile Script Path is correct.
+- Periodic scanning is configured if required.
+
+Script Path:
+
+Jenkinsfile
+
+--------------------------------------------------
+7. VERIFY BRANCH DISCOVERY
+--------------------------------------------------
+
+Open the parent Multibranch Pipeline project.
+
+Click:
+
+Scan Multibranch Pipeline Now
+
+Wait for indexing.
+
+Verify the five branch jobs:
+
+development
+qa
+integration
+staging
+main
+
+Open:
+
+Scan Multibranch Pipeline Log
+
+Check that the branches are discovered correctly.
+
+--------------------------------------------------
+8. EXECUTE ALL FIVE BRANCH PIPELINES
+--------------------------------------------------
+
+We will now execute every branch.
+
+A. DEVELOPMENT
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- development
+
+Click:
+
+Build Now
+
+Expected environment:
+
+DEV
+
+Expected configuration:
+
+config/dev.properties
+
+B. QA
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- qa
+
+Click:
+
+Build Now
+
+Expected environment:
+
+QA
+
+Expected configuration:
+
+config/qa.properties
+
+C. INTEGRATION
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- integration
+
+Click:
+
+Build Now
+
+Expected environment:
+
+INT
+
+Expected configuration:
+
+config/integration.properties
+
+D. STAGING
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- staging
+
+Click:
+
+Build Now
+
+Expected environment:
+
+STAGE
+
+Expected configuration:
+
+config/staging.properties
+
+E. MAIN
+
+Navigate:
+
+jenkins-multibranch-practice
+    |
+    +-- main
+
+Click:
+
+Build Now
+
+Expected environment:
+
+PROD
+
+Expected configuration:
+
+config/prod.properties
+
+IMPORTANT:
+
+Main represents production only for this learning exercise.
+
+Deployment remains simulated.
+
+--------------------------------------------------
+9. VERIFY ENVIRONMENT OUTPUT
+--------------------------------------------------
+
+Open each branch's latest build.
+
+Navigate:
+
+Build Number
+    |
+    +-- Console Output
+
+Verify:
+
+DEVELOPMENT:
+
+Git Branch: development
+Environment: DEV
+Configuration: config/dev.properties
+
+QA:
+
+Git Branch: qa
+Environment: QA
+Configuration: config/qa.properties
+
+INTEGRATION:
+
+Git Branch: integration
+Environment: INT
+Configuration: config/integration.properties
+
+STAGING:
+
+Git Branch: staging
+Environment: STAGE
+Configuration: config/staging.properties
+
+MAIN:
+
+Git Branch: main
+Environment: PROD
+Configuration: config/prod.properties
+
+IMPORTANT:
+
+The Jenkinsfile must print these values explicitly.
+
+If any environment is incorrect, check the
+branch mapping logic.
+
+--------------------------------------------------
+10. VERIFY PIPELINE STAGES
+--------------------------------------------------
+
+Open each branch job.
+
+Check:
+
+Stage View
+
+Expected stages:
+
+1. Initialize
+2. Checkout Validation
+3. Build
+4. Test
+5. Environment Validation
+6. Deploy Simulation
+
+Expected result:
+
+All six stages should show successful execution
+for a successful build.
+
+Repeat for all five branches.
+
+--------------------------------------------------
+11. VERIFY CONSOLE OUTPUT
+--------------------------------------------------
+
+For every branch:
+
+1. Open the branch job.
+2. Open the latest build.
+3. Click Console Output.
+4. Check the branch name.
+5. Check the environment.
+6. Check the properties file.
+7. Check build execution.
+8. Check test execution.
+9. Check validation output.
+10. Check final build status.
+
+Expected final result:
+
+Finished: SUCCESS
+
+The exact console message depends on the Jenkinsfile.
+
+--------------------------------------------------
+12. VERIFY BUILD HISTORY
+--------------------------------------------------
+
+Open each branch job.
+
+Check Build History.
+
+Expected:
+
+development:
+Latest build SUCCESS
+
+qa:
+Latest build SUCCESS
+
+integration:
+Latest build SUCCESS
+
+staging:
+Latest build SUCCESS
+
+main:
+Latest build SUCCESS
+
+Build numbers can be different for each branch.
+
+For example:
+
+development #5
+qa #3
+integration #2
+staging #2
+main #1
+
+This is normal.
+
+--------------------------------------------------
+13. VERIFY GITHUB WEBHOOK
+--------------------------------------------------
+
+Open:
+
+GitHub Repository
+    |
+    +-- Settings
+            |
+            +-- Webhooks
+
+Open your configured webhook.
+
+Check:
+
+- Payload URL.
+- Content type.
+- Push event.
+- Active status.
+- Recent Deliveries.
+
+If you want to verify the complete workflow:
+
+1. Switch to development locally.
+2. Modify src/application.txt.
+3. Commit the change.
+4. Push to GitHub.
+5. Check GitHub Recent Deliveries.
+6. Open Jenkins.
+7. Verify a new development build is scheduled.
+8. Open Console Output.
+9. Verify the correct environment.
+
+IMPORTANT:
+
+A successful webhook response does not guarantee
+a successful pipeline build.
+
+Check both GitHub delivery status and Jenkins build status.
+
+--------------------------------------------------
+14. VERIFY PERIODIC SCANNING
+--------------------------------------------------
+
+Open:
+
+jenkins-multibranch-practice
+    |
+    +-- Configure
+            |
+            +-- Scan Multibranch Pipeline Triggers
+
+Verify the configured scanning interval.
+
+Example:
+
+H/5 * * * *
+
+This enables periodic repository indexing.
+
+You can also manually trigger:
+
+Scan Multibranch Pipeline Now
+
+IMPORTANT:
+
+Periodic scanning is used to discover and process
+repository changes.
+
+It should not be confused with a guaranteed
+build of every branch.
+
+--------------------------------------------------
+15. FINAL PROJECT ARCHITECTURE
+--------------------------------------------------
+
+GitHub Repository
+        |
+        |
+        v
+GitHub Multibranch Repository
+        |
+        +--------------------------+
+        |            |             |
+        v            v             v
+   development      qa        integration
+        |            |             |
+        v            v             v
+   DEV Pipeline  QA Pipeline  INT Pipeline
+        |            |             |
+        +------------+-------------+
+                     |
+             +-------+-------+
+             |               |
+             v               v
+          staging           main
+             |               |
+             v               v
+       STAGE Pipeline   PROD Pipeline
+             |               |
+             +-------+-------+
+                     |
+                     v
+              Jenkins Results
+                     |
+           +---------+----------+
+           |         |          |
+           v         v          v
+        Status     Console    Stage View
+                   Output
+
+--------------------------------------------------
+16. FINAL PROJECT VERIFICATION CHECKLIST
+--------------------------------------------------
+
+GITHUB:
+
+[ ] Repository accessible.
+[ ] Jenkinsfile available in all branches.
+[ ] README.md available.
+[ ] All five properties files available.
+[ ] All shell scripts available.
+[ ] All five Git branches exist.
+
+JENKINS:
+
+[ ] Jenkins running.
+[ ] Required plugins installed.
+[ ] Git configured.
+[ ] Jenkins agent online.
+[ ] Multibranch Pipeline project created.
+[ ] GitHub repository connected.
+[ ] Branch discovery configured.
+[ ] Script Path configured.
+[ ] Branch indexing successful.
+
+PIPELINE EXECUTION:
+
+[ ] Development pipeline successful.
+[ ] QA pipeline successful.
+[ ] Integration pipeline successful.
+[ ] Staging pipeline successful.
+[ ] Main pipeline successful.
+
+ENVIRONMENT VALIDATION:
+
+[ ] DEV environment identified.
+[ ] QA environment identified.
+[ ] INT environment identified.
+[ ] STAGE environment identified.
+[ ] PROD environment identified.
+[ ] Correct properties file selected for each branch.
+
+MONITORING:
+
+[ ] Build History checked.
+[ ] Console Output checked.
+[ ] Stage View checked.
+[ ] Build numbers understood.
+[ ] SUCCESS status understood.
+[ ] FAILURE status understood.
+[ ] ABORTED status understood.
+
+AUTOMATION:
+
+[ ] GitHub webhook configured.
+[ ] GitHub webhook delivery tested.
+[ ] Automatic branch build verified.
+[ ] Periodic scanning configured.
+[ ] Manual scanning tested.
+
+TROUBLESHOOTING:
+
+[ ] Failure test performed.
+[ ] Failed stage identified.
+[ ] Root cause identified.
+[ ] Issue corrected.
+[ ] Successful recovery verified.
+
+--------------------------------------------------
+17. WHAT YOU HAVE LEARNED
+--------------------------------------------------
+
+After completing all eight phases, you should understand:
+
+GIT AND GITHUB:
+
+- Creating a repository.
+- Creating multiple branches.
+- Committing changes.
+- Pushing code.
+- Managing remote branches.
+
+JENKINS:
+
+- Installing Jenkins plugins.
+- Configuring Jenkins agents.
+- Creating Multibranch Pipeline projects.
+- Connecting GitHub repositories.
+- Configuring branch discovery.
+- Configuring Jenkinsfile paths.
+
+PIPELINE:
+
+- Jenkinsfile execution.
+- Branch-based environment selection.
+- Properties file selection.
+- Pipeline stages.
+- Shell script execution.
+- Manual pipeline execution.
+
+AUTOMATION:
+
+- GitHub webhooks.
+- Periodic branch scanning.
+- SCM polling concepts.
+- Automatic branch discovery.
+
+MONITORING:
+
+- Build History.
+- Console Output.
+- Stage View.
+- Build status.
+- Pipeline troubleshooting.
+- Failure recovery.
+
+--------------------------------------------------
+18. NEXT LEARNING TOPICS
+--------------------------------------------------
+
+Once this project is working, you can extend
+your Jenkins knowledge with these topics:
+
+1. Jenkins Shared Libraries.
+2. Declarative Pipeline advanced syntax.
+3. Scripted Pipeline.
+4. Jenkins Credentials and Secret Management.
+5. Docker integration with Jenkins.
+6. SonarQube integration.
+7. Maven or Gradle build integration.
+8. JUnit test report publishing.
+9. Artifact archiving.
+10. Docker image build and push.
+11. Kubernetes deployment.
+12. Environment approval gates.
+13. Parallel pipeline execution.
+14. Pull Request validation.
+15. Jenkins Pipeline notifications.
+
+Recommended next project:
+
+Build a CI/CD pipeline that builds a real application,
+executes automated tests, creates a Docker image,
+and deploys it to a test environment.
+
+--------------------------------------------------
+19. FINAL EXPECTED RESULT
+--------------------------------------------------
+
+GitHub:
+
+One repository.
+
+Five branches:
+
+development
+qa
+integration
+staging
+main
+
+Jenkins:
+
+One Multibranch Pipeline project.
+
+Five individual branch jobs.
+
+One common Jenkinsfile.
+
+Five environment-specific properties files.
+
+Independent build history for each branch.
+
+Graphical pipeline visualization.
+
+Manual execution support.
+
+Webhook-based automatic triggering.
+
+Periodic branch indexing.
+
+Console logs and build status monitoring.
+
+END OF PHASE 8
+
+END OF JENKINS MULTIBRANCH PIPELINE PRACTICE GUIDE
+

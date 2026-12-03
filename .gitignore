@@ -1,0 +1,15 @@
+
+# Build output
+build/
+
+# Jenkins temporary files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+
